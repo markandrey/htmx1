@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+    <form action="{% url "main:contacts" %}" method="get" class="tool-bar">
+      <label for="search">Search Term</label>
+      <input id="search" type="search" name="q" value="{{ request.GET.q|default:'' }}">
+      <input type="submit" value="Search">
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>First</th>
+                <th>Last</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td>{{ contact.first_name|default:"-" }}</td>
+                <td>{{ contact.last_name|default:"-" }}</td>
+                <td>{{ contact.phone|default:"-" }}</td>
+                <td>{{ contact.email|default:"-" }}</td>
+                <td>
+                    <a href="{% url "main:contacts_edit" contact.pk %}" class="btn btn-sm btn-primary">
+                        <i class="bi bi-pencil"></i> Edit
+                    </a>
+                    <a href="{% url "main:contacts_view" contact.pk %}" class="btn btn-sm btn-secondary ms-2">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+      </table>
+
+      <p><a href="{% url "main:new_contact" %}">Add Contact</a></p>
+{% endblock content %}
